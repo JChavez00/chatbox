@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block titulo %}Gestión de PDFs - Panel Biblioteca{% endblock %}
+
+{% block cuerpo %}
+<div class="navbar">
+    <span class="marca">📚 Panel Biblioteca UNDAC</span>
+    <div>
+        <a href="{{ url_for('admin.dashboard') }}" style="margin-right: 16px;">← Volver</a>
+        <a href="{{ url_for('admin.logout') }}">Cerrar sesión</a>
+    </div>
+</div>
+
+<div class="contenedor" style="max-width: 800px;">
+
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% for categoria, mensaje in mensajes %}
+            <div class="alerta alerta-{{ 'error' if categoria == 'error' else 'ok' }}">{{ mensaje }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="tarjeta" style="margin-bottom: 20px;">
+        <h2 style="margin-bottom: 4px;">📄 Archivos PDF ({{ archivos|length }})</h2>
+        <p style="color:#6b7280; margin-bottom:16px; font-size: 0.9rem;">
+            Estos son los archivos disponibles en la carpeta PDFs. El nombre exacto es el que
+            debes usar en el editor de menú o de conocimiento al referenciar un PDF.
+        </p>
+
+        {% for archivo in archivos %}
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee;">
+            <div>
+                <strong>📄 {{ archivo.nombre }}</strong>
+                <span style="color:#9ca3af; font-size:0.85rem;"> — {{ archivo.tamano_kb }} KB</span>
+            </div>
+            <form method="POST" action="{{ url_for('admin.pdfs_eliminar', nombre=archivo.nombre) }}"
+                  onsubmit="return confirm('¿Eliminar el archivo \'{{ archivo.nombre }}\'? Si el menú o el conocimiento lo referencian, el bot dejará de poder enviarlo.');">
+                <button type="submit" class="boton-peligro">Eliminar</button>
+            </form>
+        </div>
+        {% else %}
+        <p style="color:#9ca3af;">No hay archivos PDF todavía.</p>
+        {% endfor %}
+    </div>
+
+    <div class="tarjeta">
+        <h3 style="margin-bottom: 12px;">⬆️ Subir un PDF</h3>
+        <p style="color:#6b7280; margin-bottom:16px; font-size: 0.9rem;">
+            Si subes un archivo con el mismo nombre que uno existente, lo reemplaza
+            (así es como "actualizas" un PDF sin cambiar el nombre que ya usa el menú).
+        </p>
+        <form method="POST" action="{{ url_for('admin.pdfs_subir') }}" enctype="multipart/form-data">
+            <label for="archivo">Selecciona un archivo .pdf</label>
+            <input type="file" id="archivo" name="archivo" accept="application/pdf" required style="margin-bottom: 16px;">
+            <button type="submit">Subir archivo</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

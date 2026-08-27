@@ -16,6 +16,7 @@ from core import search_engine, bot_logic
 from admin.routes import admin_bp
 from admin import menu_editor  # noqa: F401 - registra las rutas de edición de menú
 from admin import knowledge_editor
+from admin import pdf_manager 
 
 logging.basicConfig(
     level=logging.INFO,
@@ -25,6 +26,7 @@ logger = logging.getLogger(__name__)
 
 app = Flask(__name__)
 app.secret_key = Config.SECRET_KEY
+app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024  # 20 MB máximo por archivo subido
 
 
 def inicializar_aplicacion():
