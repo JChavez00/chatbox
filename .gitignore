@@ -1,0 +1,15 @@
+# Entorno y secretos
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Base de datos local
+*.db
+
+# Archivos subidos que no deben versionarse (opcional, según tu política)
+PDFs/*
+!PDFs/.gitkeep

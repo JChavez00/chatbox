@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block titulo %}Panel de Administrador{% endblock %}
+
+{% block cuerpo %}
+<div class="navbar">
+    <span class="marca">📚 Panel Biblioteca UNDAC</span>
+    <a href="{{ url_for('admin.logout') }}">Cerrar sesión</a>
+</div>
+
+<div class="contenedor">
+    <div class="tarjeta">
+        <h2 style="margin-bottom: 8px;">Bienvenido</h2>
+        <p style="color: #6b7280; margin-bottom: 24px;">
+            Desde aquí podrás administrar la información que el bot usa para responder.
+        </p>
+
+        <div style="display: grid; gap: 12px;">
+            <a class="boton" href="#" style="opacity: 0.5; pointer-events: none;">
+                📋 Editar menú (próximamente)
+            </a>
+            <a class="boton" href="#" style="opacity: 0.5; pointer-events: none;">
+                📚 Editar base de conocimiento (próximamente)
+            </a>
+            <a class="boton" href="#" style="opacity: 0.5; pointer-events: none;">
+                📄 Gestionar PDFs (próximamente)
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
