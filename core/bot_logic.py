@@ -33,9 +33,20 @@ logger = logging.getLogger(__name__)
 _ultimo_mensaje_usuario = {}
 _errores_usuario = {}
 
-# --- Menú cargado una sola vez al iniciar ---
-with open(Config.MENU_JSON_PATH, "r", encoding="utf-8") as f:
-    MENU_DATA = json.load(f)
+# --- Menú cargado en memoria (recargable sin reiniciar el proceso) ---
+MENU_DATA = {}
+
+
+def cargar_menu():
+    """(Re)carga data/menu.json en memoria. Se llama al arrancar y cada vez
+    que el panel de administrador guarda un cambio, para no tener que
+    reiniciar el bot."""
+    global MENU_DATA
+    with open(Config.MENU_JSON_PATH, "r", encoding="utf-8") as f:
+        MENU_DATA = json.load(f)
+
+
+cargar_menu()
 
 SALUDOS = {
     "hola", "ola", "jola", "holas", "buen dia", "buenas", "menu", "ayuda",

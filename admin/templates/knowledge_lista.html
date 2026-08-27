@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block titulo %}Base de Conocimiento - Panel Biblioteca{% endblock %}
+
+{% block cuerpo %}
+<div class="navbar">
+    <span class="marca">📚 Panel Biblioteca UNDAC</span>
+    <div>
+        <a href="{{ url_for('admin.dashboard') }}" style="margin-right: 16px;">← Volver</a>
+        <a href="{{ url_for('admin.logout') }}">Cerrar sesión</a>
+    </div>
+</div>
+
+<div class="contenedor" style="max-width: 900px;">
+
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% for categoria, mensaje in mensajes %}
+            <div class="alerta alerta-{{ 'error' if categoria == 'error' else 'ok' }}">{{ mensaje }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="tarjeta" style="margin-bottom: 20px;">
+        <h2 style="margin-bottom: 16px;">📚 Bloques de conocimiento ({{ bloques|length }})</h2>
+
+        <form method="POST" action="{{ url_for('admin.knowledge_recargar') }}" style="margin-bottom: 16px;">
+            <button type="submit">🔄 Recargar en el bot</button>
+        </form>
+
+        {% for indice, bloque in bloques %}
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #eee;">
+            <div style="max-width: 650px;">
+                <strong>{{ bloque.titulo }}</strong>
+                <div style="color: #6b7280; font-size: 0.85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                    {{ bloque.cuerpo }}
+                </div>
+                {% if bloque.pdfs %}
+                <div style="color: #9ca3af; font-size: 0.8rem;">📎 {{ bloque.pdfs|join(', ') }}</div>
+                {% endif %}
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <a class="boton" href="{{ url_for('admin.knowledge_editar', indice=indice) }}">Editar</a>
+                <form method="POST" action="{{ url_for('admin.knowledge_eliminar', indice=indice) }}"
+                      onsubmit="return confirm('¿Eliminar el bloque \'{{ bloque.titulo }}\'?');">
+                    <button type="submit" class="boton-peligro">Eliminar</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="tarjeta">
+        <h3 style="margin-bottom: 12px;">➕ Agregar nuevo bloque</h3>
+        <form method="POST" action="{{ url_for('admin.knowledge_crear') }}">
+            <label for="titulo">Título (se usa para el buscador, escríbelo en MAYÚSCULAS y con las palabras clave importantes)</label>
+            <input type="text" id="titulo" name="titulo" placeholder="ej: CARNET DE BIBLIOTECA COSTO Y DUPLICADO" required>
+
+            <label for="cuerpo">Texto de respuesta</label>
+            <textarea id="cuerpo" name="cuerpo" rows="6" required></textarea>
+
+            <label for="pdfs">Archivos PDF asociados (opcional, separados por coma)</label>
+            <input type="text" id="pdfs" name="pdfs" placeholder="ej: Modelo_Indices.pdf, Otro.pdf">
+
+            <button type="submit">Agregar bloque</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

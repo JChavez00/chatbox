@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block titulo %}Editar bloque - Panel Biblioteca{% endblock %}
+
+{% block cuerpo %}
+<div class="navbar">
+    <span class="marca">📚 Panel Biblioteca UNDAC</span>
+    <div>
+        <a href="{{ url_for('admin.knowledge_lista') }}" style="margin-right: 16px;">← Volver a la lista</a>
+        <a href="{{ url_for('admin.logout') }}">Cerrar sesión</a>
+    </div>
+</div>
+
+<div class="contenedor" style="max-width: 700px;">
+
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% for categoria, mensaje in mensajes %}
+            <div class="alerta alerta-{{ 'error' if categoria == 'error' else 'ok' }}">{{ mensaje }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="tarjeta">
+        <h2 style="margin-bottom: 16px;">Editar bloque</h2>
+
+        <form method="POST" action="{{ url_for('admin.knowledge_guardar', indice=indice) }}">
+            <label for="titulo">Título</label>
+            <input type="text" id="titulo" name="titulo" value="{{ bloque.titulo }}" required>
+
+            <label for="cuerpo">Texto de respuesta</label>
+            <textarea id="cuerpo" name="cuerpo" rows="8" required>{{ bloque.cuerpo }}</textarea>
+
+            <label for="pdfs">Archivos PDF asociados (separados por coma)</label>
+            <input type="text" id="pdfs" name="pdfs" value="{{ bloque.pdfs|join(', ') }}">
+
+            <button type="submit">Guardar cambios</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

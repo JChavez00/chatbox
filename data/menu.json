@@ -1,48 +1,133 @@
 {
   "main": {
-    "text": "👋 *Hola [nombre], Bienvenid@ a la Biblioteca de la UNDAC* 📚\nSoy tu asistente virtual. Selecciona el número de tu área de interés:\n\n1️⃣ Repositorio Institucional (Tesis)\n2️⃣ Biblioteca Central (Trámites)\n\n_Escribe un número para elegir._",
+    "text": "👋 *Hola [nombre], Bienvenid@ a la Biblioteca de la UNDAC* 📚\r\nSoy tu asistente virtual. Selecciona el número de tu área de interés:\r\n\r\n1️⃣ Repositorio Institucional (Tesis)\r\n2️⃣ Biblioteca Central (Trámites)\r\n\r\n_Escribe un número para elegir._",
     "options": {
-      "1": { "type": "submenu", "next": "repositorio" },
-      "2": { "type": "submenu", "next": "biblioteca" }
+      "1": {
+        "type": "submenu",
+        "next": "repositorio"
+      },
+      "2": {
+        "type": "submenu",
+        "next": "biblioteca"
+      }
     }
   },
   "repositorio": {
     "text": "🎓 *Repositorio Institucional UNDAC*\nElige una opción, [nombre]:\n\n1️⃣ Documentos que debe remitir\n2️⃣ Formatos de Autorización\n3️⃣ Pautas para la Redacción\n4️⃣ Modelo de Índice\n5️⃣ Carátulas\n6️⃣ Modelo Referencias Bibliográficas\n7️⃣ Corrección de Constancia de Publicación\n0️⃣ Volver al menú inicial\n\n📧 Consultas: repositorio@undac.edu.pe",
     "options": {
-      "1": { "type": "pdf", "file": "Documentos_remitir.pdf", "caption": "Aquí tienes los requisitos generales a remitir.", "explicacion": "🎓 Para publicar su tesis o trabajo de investigación en el *Repositorio Institucional UNDAC*, debe remitir los siguientes documentos oficiales:\n\n🔸 Informe y Reporte de originalidad (*Turnitin*).\n🔸 *Acta de sustentación* en PDF.\n🔸 *Autorización para publicación*, firmada.\n🔸 Trabajo en formatos *Word y PDF*.\n🔸 Copia digital a colores del *DNI*.\n\n⚠️ _No se admiten documentos fotografiados._\n\n📧 Puede remitir sus documentos o consultas a: repositorio@undac.edu.pe" },
-      "2": { "type": "submenu", "next": "autorizaciones" },
-      "3": { "type": "pdf", "file": "Pautas_Redaccion.pdf", "caption": "Manual de pautas para redacción académica de la UNDAC.", "explicacion": "📄 Su trabajo debe presentarse en papel *A4*, con márgenes de *2.54 cm*, redacción a *doble espacio* y una fuente permitida institucionalmente (como Arial 11, Calibri 11 o Times New Roman 12).\n\n📊 Los índices de contenido deben ser autogenerados.\n\n📧 Puede remitir sus documentos o consultas a: repositorio@undac.edu.pe" },
-      "4": { "type": "pdf", "file": "Modelo_Indices.pdf", "caption": "Modelo de Índices", "explicacion": "📊 Los índices de contenido, tablas y gráficos deben ser *autogenerados* obligatoriamente, según el modelo institucional.\n\n📧 Puede remitir sus documentos o consultas a: repositorio@undac.edu.pe" },
-      "5": { "type": "submenu", "next": "caratulas" },
-      "6": { "type": "pdf", "file": "Modelo_Referencias.pdf", "caption": "Modelo de Referencias bibliográficas", "explicacion": "📚 Las referencias bibliográficas deben elaborarse en formato *APA*, excepto para las facultades de Ciencias de la Salud que usan formato *Vancouver*.\n\n📧 Puede remitir sus documentos o consultas a: repositorio@undac.edu.pe" },
-      "7": { "type": "texto", "explicacion": "📑 Para solicitar la *Corrección de Constancia de Publicación*, debe enviar al correo 📧 bibliotecacentral@undac.edu.pe los siguientes requisitos:\n\n🔸 Solicitud debidamente fundamentada\n🔸 Autorización de publicación\n🔸 Registro de publicación" },
-      "0": { "type": "submenu", "next": "main" }
+      "1": {
+        "type": "pdf",
+        "file": "Documentos_remitir.pdf",
+        "caption": "Aquí tienes los requisitos generales a remitir.",
+        "explicacion": "🎓 Para publicar su tesis o trabajo de investigación en el *Repositorio Institucional UNDAC*, debe remitir los siguientes documentos oficiales:\n\n🔸 Informe y Reporte de originalidad (*Turnitin*).\n🔸 *Acta de sustentación* en PDF.\n🔸 *Autorización para publicación*, firmada.\n🔸 Trabajo en formatos *Word y PDF*.\n🔸 Copia digital a colores del *DNI*.\n\n⚠️ _No se admiten documentos fotografiados._\n\n📧 Puede remitir sus documentos o consultas a: repositorio@undac.edu.pe"
+      },
+      "2": {
+        "type": "submenu",
+        "next": "autorizaciones"
+      },
+      "3": {
+        "type": "pdf",
+        "file": "Pautas_Redaccion.pdf",
+        "caption": "Manual de pautas para redacción académica de la UNDAC.",
+        "explicacion": "📄 Su trabajo debe presentarse en papel *A4*, con márgenes de *2.54 cm*, redacción a *doble espacio* y una fuente permitida institucionalmente (como Arial 11, Calibri 11 o Times New Roman 12).\n\n📊 Los índices de contenido deben ser autogenerados.\n\n📧 Puede remitir sus documentos o consultas a: repositorio@undac.edu.pe"
+      },
+      "4": {
+        "type": "pdf",
+        "file": "Modelo_Indices.pdf",
+        "caption": "Modelo de Índices",
+        "explicacion": "📊 Los índices de contenido, tablas y gráficos deben ser *autogenerados* obligatoriamente, según el modelo institucional.\n\n📧 Puede remitir sus documentos o consultas a: repositorio@undac.edu.pe"
+      },
+      "5": {
+        "type": "submenu",
+        "next": "caratulas"
+      },
+      "6": {
+        "type": "pdf",
+        "file": "Modelo_Referencias.pdf",
+        "caption": "Modelo de Referencias bibliográficas",
+        "explicacion": "📚 Las referencias bibliográficas deben elaborarse en formato *APA*, excepto para las facultades de Ciencias de la Salud que usan formato *Vancouver*.\n\n📧 Puede remitir sus documentos o consultas a: repositorio@undac.edu.pe"
+      },
+      "7": {
+        "type": "texto",
+        "explicacion": "📑 Para solicitar la *Corrección de Constancia de Publicación*, debe enviar al correo 📧 bibliotecacentral@undac.edu.pe los siguientes requisitos:\n\n🔸 Solicitud debidamente fundamentada\n🔸 Autorización de publicación\n🔸 Registro de publicación"
+      },
+      "0": {
+        "type": "submenu",
+        "next": "main"
+      }
     }
   },
   "biblioteca": {
     "text": "🏢 *Trámites de Biblioteca Central*\nElige una opción usando su letra:\n\n🔸 A) Constancia de No Adeudar\n🔸 B) Carnet de Biblioteca\n🔸 C) Préstamo de Auditorio\n🔸 D) Contactos y Atención Virtual\n0️⃣ Volver al menú inicial\n\n📧 Consultas: bibliotecacentral@undac.edu.pe",
     "options": {
-      "a": { "type": "texto", "explicacion": "📜 Para solicitar su *constancia de no adeudar biblioteca*, debe presentar o enviar un *FUT* dirigido al Director de la Unidad de Biblioteca.\n\n💵 El trámite tiene un costo de *S/ 4.00* (cuenta 013 del Banco de la Nación).\n\n📧 Puede realizar sus consultas a: bibliotecacentral@undac.edu.pe" },
-      "b": { "type": "texto", "explicacion": "🪪 El pago por la emisión del *carnet de lector o biblioteca* es de *S/ 6.00* (código 013).\n\nEn caso requiera un *duplicado* del carnet de lector o biblioteca, el costo es de *S/ 11.00* (código 013).\n\n📧 Puede realizar sus consultas a: bibliotecacentral@undac.edu.pe" },
-      "c": { "type": "texto", "explicacion": "🎤 Para solicitar el préstamo del *auditorio de la Biblioteca Central*, debe presentar un *FUT* dirigido al Director de la Biblioteca indicando obligatoriamente:\n\n🔸 Finalidad de la actividad.\n🔸 Fecha solicitada.\n🔸 Horario de uso.\n🔸 Cantidad estimada de participantes.\n\n📧 Puede realizar sus consultas a: bibliotecacentral@undac.edu.pe" },
-      "d": { "type": "texto", "explicacion": "🕒 La Biblioteca Central atiende presencialmente de 8:00 a.m. a 8:00 p.m.\n\n💻 También brinda atención virtual para orientación institucional. Puede enviar sus consultas oficiales al correo electrónico: 📧 bibliotecacentral@undac.edu.pe\n🏫 Para contactar directamente con el repositorio escriba a: 📧 repositorio@undac.edu.pe" },
-      "0": { "type": "submenu", "next": "main" }
+      "a": {
+        "type": "texto",
+        "explicacion": "📜 Para solicitar su *constancia de no adeudar biblioteca*, debe presentar o enviar un *FUT* dirigido al Director de la Unidad de Biblioteca.\n\n💵 El trámite tiene un costo de *S/ 4.00* (cuenta 013 del Banco de la Nación).\n\n📧 Puede realizar sus consultas a: bibliotecacentral@undac.edu.pe"
+      },
+      "b": {
+        "type": "texto",
+        "explicacion": "🪪 El pago por la emisión del *carnet de lector o biblioteca* es de *S/ 6.00* (código 013).\n\nEn caso requiera un *duplicado* del carnet de lector o biblioteca, el costo es de *S/ 11.00* (código 013).\n\n📧 Puede realizar sus consultas a: bibliotecacentral@undac.edu.pe"
+      },
+      "c": {
+        "type": "texto",
+        "explicacion": "🎤 Para solicitar el préstamo del *auditorio de la Biblioteca Central*, debe presentar un *FUT* dirigido al Director de la Biblioteca indicando obligatoriamente:\n\n🔸 Finalidad de la actividad.\n🔸 Fecha solicitada.\n🔸 Horario de uso.\n🔸 Cantidad estimada de participantes.\n\n📧 Puede realizar sus consultas a: bibliotecacentral@undac.edu.pe"
+      },
+      "d": {
+        "type": "texto",
+        "explicacion": "🕒 La Biblioteca Central atiende presencialmente de 8:00 a.m. a 8:00 p.m.\n\n💻 También brinda atención virtual para orientación institucional. Puede enviar sus consultas oficiales al correo electrónico: 📧 bibliotecacentral@undac.edu.pe\n🏫 Para contactar directamente con el repositorio escriba a: 📧 repositorio@undac.edu.pe"
+      },
+      "0": {
+        "type": "submenu",
+        "next": "main"
+      }
     }
   },
   "autorizaciones": {
     "text": "📄 *Formatos de Autorización para Publicación*\nSelecciona tu grado académico, [nombre]:\n\n1️⃣ Pregrado\n2️⃣ Posgrado\n0️⃣ Volver al menú de Repositorio\n\n📧 Para consultas: repositorio@undac.edu.pe",
     "options": {
-      "1": { "type": "pdf_group", "files": ["Autorizacion_PREGRADO_editable.pdf", "Autorizacion_PREGRADO_modelo.pdf"], "caption": "Modelos y editables de Pregrado", "explicacion": "📝 El Formato de Autorización para *Pregrado* debe estar llenado a computadora y firmado con una imagen nítida.\n\nEl autor puede elegir *acceso público* o *acceso restringido* (este último debe ser sustentado).\n\n📧 Puede remitir sus documentos o consultas a: repositorio@undac.edu.pe" },
-      "2": { "type": "pdf_group", "files": ["Autorizacion_POSGRADO_editable.pdf", "Autorizacion_POSGRADO_modelo.pdf"], "caption": "Modelos y editables de Posgrado", "explicacion": "📝 El Formato de Autorización para *Posgrado* debe estar llenado a computadora y firmado con una imagen nítida.\n\nEl autor puede elegir *acceso público* o *acceso restringido* (este último debe ser sustentado).\n\n📧 Puede remitir sus documentos o consultas a: repositorio@undac.edu.pe" },
-      "0": { "type": "submenu", "next": "repositorio" }
+      "1": {
+        "type": "pdf_group",
+        "files": [
+          "Autorizacion_PREGRADO_editable.pdf",
+          "Autorizacion_PREGRADO_modelo.pdf"
+        ],
+        "caption": "Modelos y editables de Pregrado",
+        "explicacion": "📝 El Formato de Autorización para *Pregrado* debe estar llenado a computadora y firmado con una imagen nítida.\n\nEl autor puede elegir *acceso público* o *acceso restringido* (este último debe ser sustentado).\n\n📧 Puede remitir sus documentos o consultas a: repositorio@undac.edu.pe"
+      },
+      "2": {
+        "type": "pdf_group",
+        "files": [
+          "Autorizacion_POSGRADO_editable.pdf",
+          "Autorizacion_POSGRADO_modelo.pdf"
+        ],
+        "caption": "Modelos y editables de Posgrado",
+        "explicacion": "📝 El Formato de Autorización para *Posgrado* debe estar llenado a computadora y firmado con una imagen nítida.\n\nEl autor puede elegir *acceso público* o *acceso restringido* (este último debe ser sustentado).\n\n📧 Puede remitir sus documentos o consultas a: repositorio@undac.edu.pe"
+      },
+      "0": {
+        "type": "submenu",
+        "next": "repositorio"
+      }
     }
   },
   "caratulas": {
     "text": "📄 *Carátulas para Tesis*\nSelecciona tu grado académico, [nombre]:\n\n1️⃣ Pregrado\n2️⃣ Posgrado\n0️⃣ Volver al menú de Repositorio\n\n📧 Para consultas: repositorio@undac.edu.pe",
     "options": {
-      "1": { "type": "pdf", "file": "Caratulas_Pregrado.pdf", "caption": "Carátula de Pregrado", "explicacion": "📝 Use esta carátula institucional para su tesis de *Pregrado*." },
-      "2": { "type": "pdf", "file": "Caratulas_Posgrado.pdf", "caption": "Carátula de Posgrado", "explicacion": "📝 Use esta carátula institucional para su tesis de *Posgrado*." },
-      "0": { "type": "submenu", "next": "repositorio" }
+      "1": {
+        "type": "pdf",
+        "file": "Caratulas_Pregrado.pdf",
+        "caption": "Carátula de Pregrado",
+        "explicacion": "📝 Use esta carátula institucional para su tesis de *Pregrado*."
+      },
+      "2": {
+        "type": "pdf",
+        "file": "Caratulas_Posgrado.pdf",
+        "caption": "Carátula de Posgrado",
+        "explicacion": "📝 Use esta carátula institucional para su tesis de *Posgrado*."
+      },
+      "0": {
+        "type": "submenu",
+        "next": "repositorio"
+      }
     }
   }
 }

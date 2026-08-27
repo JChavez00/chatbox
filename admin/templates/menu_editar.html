@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block titulo %}Editar '{{ estado }}' - Panel Biblioteca{% endblock %}
+
+{% block cuerpo %}
+<div class="navbar">
+    <span class="marca">📚 Panel Biblioteca UNDAC</span>
+    <div>
+        <a href="{{ url_for('admin.menu_lista') }}" style="margin-right: 16px;">← Volver a la lista</a>
+        <a href="{{ url_for('admin.logout') }}">Cerrar sesión</a>
+    </div>
+</div>
+
+<div class="contenedor" style="max-width: 800px;">
+
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% for categoria, mensaje in mensajes %}
+            <div class="alerta alerta-{{ 'error' if categoria == 'error' else 'ok' }}">{{ mensaje }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="tarjeta" style="margin-bottom: 20px;">
+        <h2 style="margin-bottom: 4px;">Estado: <code>{{ estado }}</code></h2>
+        <p style="color:#6b7280; margin-bottom:16px;">Este es el mensaje que el bot muestra en este punto del menú.</p>
+        <form method="POST" action="{{ url_for('admin.menu_guardar_texto', estado=estado) }}">
+            <label for="texto">Texto del menú</label>
+            <textarea id="texto" name="texto" rows="8">{{ nodo.text }}</textarea>
+            <button type="submit">Guardar texto</button>
+        </form>
+    </div>
+
+    <h3 style="margin-bottom: 12px;">Opciones de este menú</h3>
+
+    {% for clave, opcion in (nodo.options or {}).items() %}
+    <div class="tarjeta" style="margin-bottom: 16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
+            <strong>Opción: "{{ clave }}"</strong>
+            <form method="POST" action="{{ url_for('admin.menu_eliminar_opcion', estado=estado, clave=clave) }}"
+                  onsubmit="return confirm('¿Eliminar la opción \'{{ clave }}\'?');">
+                <button type="submit" class="boton-peligro">Eliminar opción</button>
+            </form>
+        </div>
+
+        <form method="POST" action="{{ url_for('admin.menu_guardar_opcion', estado=estado, clave=clave) }}">
+            <label>Tipo de opción</label>
+            <select name="tipo" onchange="actualizarCampos(this)">
+                {% for t in tipos_validos %}
+                <option value="{{ t }}" {{ 'selected' if opcion.type == t else '' }}>{{ t }}</option>
+                {% endfor %}
+            </select>
+
+            <div class="campos-tipo" data-tipo="submenu" style="display: {{ 'block' if opcion.type == 'submenu' else 'none' }};">
+                <label>Ir al estado</label>
+                <select name="next">
+                    {% for otro in otros_estados %}
+                    <option value="{{ otro }}" {{ 'selected' if opcion.next == otro else '' }}>{{ otro }}</option>
+                    {% endfor %}
+                    <option value="{{ estado }}" {{ 'selected' if opcion.next == estado else '' }}>{{ estado }} (este mismo)</option>
+                </select>
+            </div>
+
+            <div class="campos-tipo" data-tipo="pdf" style="display: {{ 'block' if opcion.type == 'pdf' else 'none' }};">
+                <label>Nombre del archivo PDF (debe estar en la carpeta PDFs)</label>
+                <input type="text" name="file" value="{{ opcion.file or '' }}" placeholder="ej: Modelo_Indices.pdf">
+                <label>Caption (opcional)</label>
+                <input type="text" name="caption" value="{{ opcion.caption or '' }}">
+                <label>Explicación (texto que acompaña al PDF)</label>
+                <textarea name="explicacion" rows="4">{{ opcion.explicacion or '' }}</textarea>
+            </div>
+
+            <div class="campos-tipo" data-tipo="pdf_group" style="display: {{ 'block' if opcion.type == 'pdf_group' else 'none' }};">
+                <label>Nombres de archivos PDF (separados por coma)</label>
+                <input type="text" name="files" value="{{ (opcion.files or [])|join(', ') }}" placeholder="ej: Archivo1.pdf, Archivo2.pdf">
+                <label>Caption (opcional)</label>
+                <input type="text" name="caption" value="{{ opcion.caption or '' }}">
+                <label>Explicación</label>
+                <textarea name="explicacion" rows="4">{{ opcion.explicacion or '' }}</textarea>
+            </div>
+
+            <div class="campos-tipo" data-tipo="texto" style="display: {{ 'block' if opcion.type == 'texto' else 'none' }};">
+                <label>Explicación (texto de respuesta)</label>
+                <textarea name="explicacion" rows="4">{{ opcion.explicacion if opcion.type == 'texto' else '' }}</textarea>
+            </div>
+
+            <button type="submit">Guardar opción</button>
+        </form>
+    </div>
+    {% endfor %}
+
+    <div class="tarjeta">
+        <h3 style="margin-bottom: 12px;">➕ Agregar nueva opción</h3>
+        <form method="POST" action="{{ url_for('admin.menu_agregar_opcion', estado=estado) }}">
+            <label>Clave (el número o letra que el usuario escribe, ej: "1", "a", "0")</label>
+            <input type="text" name="clave" required maxlength="5">
+
+            <label>Tipo de opción</label>
+            <select name="tipo" onchange="actualizarCampos(this)">
+                {% for t in tipos_validos %}
+                <option value="{{ t }}">{{ t }}</option>
+                {% endfor %}
+            </select>
+
+            <div class="campos-tipo" data-tipo="submenu" style="display: block;">
+                <label>Ir al estado</label>
+                <select name="next">
+                    {% for otro in otros_estados %}
+                    <option value="{{ otro }}">{{ otro }}</option>
+                    {% endfor %}
+                    <option value="{{ estado }}">{{ estado }} (este mismo)</option>
+                </select>
+            </div>
+
+            <div class="campos-tipo" data-tipo="pdf" style="display: none;">
+                <label>Nombre del archivo PDF</label>
+                <input type="text" name="file" placeholder="ej: Modelo_Indices.pdf">
+                <label>Caption (opcional)</label>
+                <input type="text" name="caption">
+                <label>Explicación</label>
+                <textarea name="explicacion" rows="4"></textarea>
+            </div>
+
+            <div class="campos-tipo" data-tipo="pdf_group" style="display: none;">
+                <label>Nombres de archivos PDF (separados por coma)</label>
+                <input type="text" name="files" placeholder="ej: Archivo1.pdf, Archivo2.pdf">
+                <label>Caption (opcional)</label>
+                <input type="text" name="caption">
+                <label>Explicación</label>
+                <textarea name="explicacion" rows="4"></textarea>
+            </div>
+
+            <div class="campos-tipo" data-tipo="texto" style="display: none;">
+                <label>Explicación (texto de respuesta)</label>
+                <textarea name="explicacion" rows="4"></textarea>
+            </div>
+
+            <button type="submit">Agregar opción</button>
+        </form>
+    </div>
+</div>
+
+<script>
+function actualizarCampos(select) {
+    const form = select.closest('form');
+    form.querySelectorAll('.campos-tipo').forEach(function(div) {
+        div.style.display = (div.dataset.tipo === select.value) ? 'block' : 'none';
+    });
+}
+</script>
+{% endblock %}

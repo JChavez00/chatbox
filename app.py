@@ -14,6 +14,8 @@ from config import Config
 from database import session
 from core import search_engine, bot_logic
 from admin.routes import admin_bp
+from admin import menu_editor  # noqa: F401 - registra las rutas de edición de menú
+from admin import knowledge_editor
 
 logging.basicConfig(
     level=logging.INFO,

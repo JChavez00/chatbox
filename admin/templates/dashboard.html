@@ -15,11 +15,11 @@
         </p>
 
         <div style="display: grid; gap: 12px;">
-            <a class="boton" href="#" style="opacity: 0.5; pointer-events: none;">
-                📋 Editar menú (próximamente)
+            <a class="boton" href="{{ url_for('admin.menu_lista') }}">
+                📋 Editar menú
             </a>
-            <a class="boton" href="#" style="opacity: 0.5; pointer-events: none;">
-                📚 Editar base de conocimiento (próximamente)
+            <a class="boton" href="{{ url_for('admin.knowledge_lista') }}">
+                📚 Editar base de conocimiento
             </a>
             <a class="boton" href="#" style="opacity: 0.5; pointer-events: none;">
                 📄 Gestionar PDFs (próximamente)

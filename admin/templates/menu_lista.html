@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block titulo %}Editar Menú - Panel Biblioteca{% endblock %}
+
+{% block cuerpo %}
+<div class="navbar">
+    <span class="marca">📚 Panel Biblioteca UNDAC</span>
+    <div>
+        <a href="{{ url_for('admin.dashboard') }}" style="margin-right: 16px;">← Volver</a>
+        <a href="{{ url_for('admin.logout') }}">Cerrar sesión</a>
+    </div>
+</div>
+
+<div class="contenedor" style="max-width: 900px;">
+
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% for categoria, mensaje in mensajes %}
+            <div class="alerta alerta-{{ 'error' if categoria == 'error' else 'ok' }}">{{ mensaje }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="tarjeta" style="margin-bottom: 20px;">
+        <h2 style="margin-bottom: 16px;">📋 Estados del menú</h2>
+        <form method="POST" action="{{ url_for('admin.menu_recargar') }}" style="margin-bottom: 16px;">
+            <button type="submit">🔄 Recargar menú en el bot</button>
+        </form>
+
+        {% for clave, nodo in menu_data.items() %}
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #eee;">
+            <div>
+                <strong>{{ clave }}</strong>
+                <div style="color: #6b7280; font-size: 0.85rem; max-width: 500px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                    {{ nodo.text }}
+                </div>
+                <div style="color: #9ca3af; font-size: 0.8rem;">{{ (nodo.options or {})|length }} opción(es)</div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <a class="boton" href="{{ url_for('admin.menu_editar', estado=clave) }}">Editar</a>
+                {% if clave != "main" %}
+                <form method="POST" action="{{ url_for('admin.menu_eliminar_estado', estado=clave) }}"
+                      onsubmit="return confirm('¿Eliminar el estado \'{{ clave }}\' por completo?');">
+                    <button type="submit" class="boton-peligro">Eliminar</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="tarjeta">
+        <h3 style="margin-bottom: 12px;">➕ Crear nuevo estado</h3>
+        <form method="POST" action="{{ url_for('admin.menu_crear_estado') }}">
+            <label for="clave">Nombre del estado (sin espacios, minúsculas)</label>
+            <input type="text" id="clave" name="clave" placeholder="ej: becas" required>
+
+            <label for="texto">Texto que se mostrará</label>
+            <textarea id="texto" name="texto" rows="4" placeholder="Escribe el mensaje de este menú..."></textarea>
+
+            <button type="submit">Crear estado</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
